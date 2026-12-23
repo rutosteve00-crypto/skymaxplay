@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkyMaxPlay | Gaming</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#07111f;
+ color:white;
+}
+header{
+ padding:20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ background:#0c1c30;
+}
+.logo{font-size:23px;font-weight:bold;color:#f5c542}
+button{
+ border:0;padding:12px 20px;
+ border-radius:7px;cursor:pointer;
+ background:#f5c542;color:#101827;
+ font-weight:bold;
+}
+.hero{
+ text-align:center;
+ padding:65px 20px;
+ background:linear-gradient(135deg,#102b48,#07111f);
+}
+.hero h1{font-size:38px}
+.hero p{color:#bdc9d8;line-height:1.6}
+.panel{
+ max-width:750px;margin:25px auto;
+ padding:25px;background:#102239;
+ border-radius:12px;
+}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.stat{
+ background:#18314d;
+ padding:20px;border-radius:9px;
+}
+.stat small{color:#b9c9dc}
+.stat h2{color:#f5c542}
+.game{
+ text-align:center;
+ padding:35px 10px;
+ background:#091827;
+ border-radius:10px;
+}
+.multiplier{font-size:45px;color:#f5c542}
+footer{text-align:center;padding:25px;color:#9eafc3}
+input{
+ display:block;width:100%;padding:13px;
+ margin:12px 0;border-radius:6px;
+ border:1px solid #53677d;
+ background:#07111f;color:white;
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">SKYMAXPLAY</div>
+<button onclick="document.getElementById('account').scrollIntoView()">Join Now</button>
+</header>
+
+<section class="hero">
+<h1>WELCOME TO SKYMAXPLAY</h1>
+<p>Your gaming experience starts here.</p>
+<button onclick="document.getElementById('account').scrollIntoView()">Create Account</button>
+</section>
+
+<section class="panel">
+<h2>Gaming Dashboard</h2>
+<div class="stats">
+<div class="stat">
+<small>Demo Wallet</small>
+<h2>KSh 10,000</h2>
+</div>
+<div class="stat">
+<small>Game Status</small>
+<h2>Demo Mode</h2>
+</div>
+</div>
+</section>
+
+<section class="panel game">
+<h2>SKYMAX CRASH DEMO</h2>
+<div class="multiplier" id="multiplier">1.00x</div>
+<p>Practice game using virtual points only.</p>
+<button onclick="startGame()">Start Demo</button>
+<p id="status">Ready to play</p>
+</section>
+
+<section class="panel" id="account">
+<h2>Create Your Account</h2>
+<input id="username" placeholder="Full name">
+<input id="email" type="email" placeholder="Email address">
+<button onclick="register()">Register Demo</button>
+<p id="message"></p>
+</section>
+
+<footer>
+<p>SkyMaxPlay © 2026</p>
+<p>Demo platform. No real-money betting or withdrawals.</p>
+</footer>
+
+<script>
+let playing=false;
+function startGame(){
+ if(playing)return;
+ playing=true;
+ let value=1;
+ document.getElementById('status').textContent="Demo game running";
+ let timer=setInterval(()=>{
+ value+=0.05;
+ document.getElementById('multiplier').textContent=value.toFixed(2)+"x";
+ if(value>=3){
+ clearInterval(timer);
+ playing=false;
+ document.getElementById('status').textContent="Demo round ended";
+ }
+ },200);
+}
+function register(){
+ let name=document.getElementById('username').value;
+ let email=document.getElementById('email').value;
+ if(!name||!email){
+ document.getElementById('message').textContent="Enter your details first.";
+ return;
+ }
+ document.getElementById('message').textContent=
+ "Welcome "+name+". This is a demo registration only.";
+}
+</script>
+</body>
+</html>
